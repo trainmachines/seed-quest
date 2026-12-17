@@ -3,7 +3,7 @@ import type { SpriteId } from '../engine/types';
 export function Sprite({ id }: { id: SpriteId }) {
   return (
     <svg className="sprite" viewBox="0 0 16 16" role="img" aria-label={label(id)}>
-      <rect width="16" height="16" fill="#1a1410" />
+      <rect width="16" height="16" fill="var(--bg)" />
       {pixels(id)}
     </svg>
   );
@@ -35,12 +35,12 @@ function label(id: SpriteId): string {
 }
 
 function pixels(id: SpriteId) {
-  const skin = '#f0c9a0';
-  const ink = '#1a1410';
-  const amber = '#ffbf47';
-  const paper = '#f6edd8';
-  const green = '#8fce6b';
-  const blue = '#8fd0ff';
+  const skin = 'var(--sprite-skin)';
+  const ink = 'var(--sprite-ink)';
+  const amber = 'var(--sprite-amber)';
+  const paper = 'var(--sprite-paper)';
+  const green = 'var(--sprite-green)';
+  const blue = 'var(--sprite-blue)';
   if (id === 'coffee') {
     return (
       <>
@@ -85,8 +85,22 @@ function pixels(id: SpriteId) {
       </>
     );
   }
-  const shirt = id === 'investor' ? '#355c7d' : id === 'counsel' ? '#6b4c7a' : id === 'pete' ? '#3d6b4f' : '#c45c26';
-  const hair = id === 'investor' ? ink : id === 'counsel' ? '#2a1c33' : id === 'pete' ? '#5a3a22' : '#3a2414';
+  const shirt =
+    id === 'investor'
+      ? 'var(--sprite-shirt-investor)'
+      : id === 'counsel'
+        ? 'var(--sprite-shirt-counsel)'
+        : id === 'pete'
+          ? 'var(--sprite-shirt-pete)'
+          : 'var(--sprite-shirt-founder)';
+  const hair =
+    id === 'investor'
+      ? 'var(--sprite-hair-investor)'
+      : id === 'counsel'
+        ? 'var(--sprite-hair-counsel)'
+        : id === 'pete'
+          ? 'var(--sprite-hair-pete)'
+          : 'var(--sprite-hair-founder)';
   return (
     <>
       <rect x="5" y="1" width="6" height="2" fill={hair} />
@@ -95,10 +109,10 @@ function pixels(id: SpriteId) {
       <rect x="5" y="3" width="6" height="4" fill={skin} />
       <rect x="6" y="4" width="1" height="1" fill={ink} />
       <rect x="9" y="4" width="1" height="1" fill={ink} />
-      <rect x="7" y="6" width="2" height="1" fill="#a56b4a" />
+      <rect x="7" y="6" width="2" height="1" fill="var(--sprite-mouth)" />
       {id === 'investor' && (
         <>
-          <rect x="5" y="4" width="6" height="1" fill="#1a1a1a" />
+          <rect x="5" y="4" width="6" height="1" fill="var(--sprite-glasses)" />
           <rect x="6" y="4" width="1" height="1" fill={blue} />
           <rect x="9" y="4" width="1" height="1" fill={blue} />
         </>

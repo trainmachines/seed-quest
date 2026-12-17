@@ -21,6 +21,8 @@ There are four endings: a great priced round, an okay priced round, a bridge, an
 
 Keys: `1`–`9` choose, `D` data room, `G` glossary, `Esc` back, `M` sound. Sound is off until you turn it on.
 
+Color: Amber is the brown-and-gold default. Homebrew switches the whole game, including the pixel art, to a green phosphor scheme. The choice is saved in this browser.
+
 Progress is stored in this browser, in three save slots. Nothing is uploaded. The save layer is a small repository interface so accounts and a leaderboard can be added later without rewriting the story engine.
 
 ## Run it locally

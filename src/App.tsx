@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { isMuted, loadMutePreference, playTone, setMuted } from './audio';
 import { DataRoomScreen, EndingScreen, GlossaryScreen, PlayScreen, TitleScreen } from './components/Screens';
 import { Disclaimer } from './components/Chrome';
+import { ThemeToggle } from './components/ThemeToggle';
 import {
   choose,
   closeWire,
@@ -115,6 +116,7 @@ export function App() {
         </button>
         <strong>Seed Quest</strong>
         <nav>
+          <ThemeToggle />
           <button type="button" onClick={() => commit(openScreen(state, 'dataroom'))}>
             Data room
           </button>

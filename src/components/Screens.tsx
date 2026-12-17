@@ -14,6 +14,7 @@ import { CapTablePanel, DeltaBanner, Disclaimer, LootModal, Meters } from './Chr
 import { ConversionMath, RedPen, RedPenResult, ShufflePreview, StackReveal, WireChecklist } from './Mechanics';
 import { Sprite } from './Sprites';
 import { AcronymScope, AcronymText } from './AcronymText';
+import { ThemeToggle } from './ThemeToggle';
 
 export function TitleScreen({
   saves,
@@ -71,6 +72,7 @@ export function TitleScreen({
           );
         })}
       </ol>
+      <ThemeToggle />
       <p className="keys">Keys 1–9 choose. D data room. G glossary. Esc back. M sound.</p>
       <Disclaimer />
     </main>
